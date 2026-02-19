@@ -1,0 +1,12 @@
+node_modules
+npm-debug.log
+.git
+.gitignore
+README.md
+.env.example
+test-*.ts
+*.backup
+.expo
+dist
+build
+coverage

@@ -1,0 +1,20 @@
+{
+    "port": 3001,
+    "database": {
+    "host": "postgres",
+    "port": 5432,
+    "name": "ufree_db",
+    "user": "ufree",
+    "password": "ufree",
+    "url": "postgresql://ufree:ufree@postgres:5432/ufree_db"
+  },
+  "jwt": {
+    "accessSecret": "your-super-secret-access-key-change-this-in-production",
+    "refreshSecret": "your-super-secret-refresh-key-change-this-in-production",
+    "accessExpiresIn": "15m",
+    "refreshExpiresIn": "7d"
+  },
+  "cookies": {
+    "secret": "your-super-secret-cookie-encryption-key-change-this-in-production"
+  }
+} 

@@ -1,0 +1,34 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "target": "ES2020",
+    "module": "commonjs",
+    "rootDir": ".",        
+    "outDir": "dist",
+    "strict": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "paths": {
+      "@/*": [ "./*"],
+      "@models/*": ["./models/*"],
+      "@helpers/*": ["./helpers/*"],
+      "@db/*": ["./db/*"],
+      "@services/*": ["./services/*"],
+      "@middleware/*": ["./middleware/*"]
+    }
+  },
+  "include": [
+    "*.ts",        
+    "db/**/*.ts",
+    "docker/**/*.ts",
+    "helpers/**/*.ts",
+    "middleware/**/*.ts",
+    "models/**/*.ts",
+    "services/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist"
+  ]
+}

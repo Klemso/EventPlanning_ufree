@@ -1,0 +1,67 @@
+services:
+  postgres:
+    container_name: postgres
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: ufree_db
+      POSTGRES_USER: ufree
+      POSTGRES_PASSWORD: ufree
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./back/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  pgadmin:
+    container_name: pgadmin
+    image: dpage/pgadmin4:latest
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ufree@ufree.com
+      PGADMIN_DEFAULT_PASSWORD: ufree
+    ports:
+      - "5050:80"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    depends_on:
+      - postgres
+
+  api:
+    container_name: api
+    build:
+      context: ./back
+      dockerfile: Dockerfile
+    ports:
+      - "3001:3001"
+    env_file:
+      - ./back/.env
+    environment:
+      NODE_ENV: development
+      # Les autres variables sont maintenant chargées depuis le fichier .env
+    depends_on:
+      - postgres
+
+  front:
+    container_name: front
+    build:
+      context: ./front
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+      - "19000:19000"   # Expo Go (apps)
+      - "19001:19001"   # Expo Web
+      - "19002:19002"   # Expo DevTools
+      - "19006:19006"   # Expo Web (alternative)
+    env_file:
+      - ./front/.env
+    environment:
+      NODE_ENV: development
+      # Les autres variables sont maintenant chargées depuis le fichier .env
+    depends_on:
+      - postgres
+      - api
+
+volumes:
+  postgres_data:
+    name: ufree-postgres-data
+  pgadmin_data:
+    name: ufree-pgadmin-data 
